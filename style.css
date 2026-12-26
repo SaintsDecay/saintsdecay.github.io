@@ -1,0 +1,652 @@
+@font-face {
+  font-family: "Old Typewriter SDK";
+  src: url("assets/Old_Typewriter_SDK.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --black: #000000;
+  --ink: #141414;
+  --paper: #ffffff;
+  --paper-soft: #fafafa;
+  --outer-bg: #181818;
+  --red: #ee1b24;
+  --red-dark: #c4121a;
+  --link-blue: #0563c1;
+  --border: #dcdad6;
+  --font-display: "Old Typewriter SDK", "Courier New", monospace;
+  --font-body: "Bookman Old Style", "URW Bookman", Georgia, "Times New Roman", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--outer-bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.red {
+  color: var(--red);
+}
+
+/* Enveloppe principale façon page du document Word */
+.sheet {
+  max-width: 1020px;
+  margin: 0 auto;
+  background: var(--paper);
+  box-shadow: 0 0 42px rgba(0, 0, 0, 0.55);
+}
+
+/* ==================== EN-TÊTE (PAGE 1 DU DOCX) ==================== */
+.doc-header {
+  text-align: center;
+  padding-bottom: 1.6rem;
+}
+
+.title-banner {
+  background: var(--black);
+  color: #ffffff;
+  padding: 1.45rem 1rem 1.3rem;
+  border-bottom: 4px solid var(--red);
+}
+
+.title-banner h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 5.2vw, 3rem);
+  font-weight: normal;
+  margin: 0;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+
+.subtitle-bar {
+  padding: 1.1rem 1rem 0.65rem;
+  background: var(--paper);
+}
+
+.subtitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 3.8vw, 1.95rem);
+  margin: 0;
+  color: var(--black);
+  letter-spacing: 0.03em;
+}
+
+/* Navigation rapide */
+.quick-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 2.4rem;
+  padding: 0.65rem 1.25rem 1.05rem;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+}
+
+.quick-nav a {
+  color: #444444;
+  border-bottom: 2px solid transparent;
+  padding: 0.15rem 0.1rem;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.quick-nav a:hover {
+  color: var(--black);
+  border-bottom-color: var(--red);
+}
+
+/* Frise des 5 membres façon tirages penchés en éventail (fidèle à Info groupe.docx) */
+.members-strip {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 1.35rem 1.8rem 2rem;
+  overflow: visible;
+}
+
+.member-card {
+  position: relative;
+  flex: 1 1 0;
+  max-width: 230px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  border: none;
+  margin: 0 -10px;
+  transition: transform 0.22s ease, z-index 0s;
+}
+
+.member-photo {
+  width: 100%;
+  background: #ffffff;
+  padding: 5px;
+  border: 1.5px solid #1c1c1c;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.34);
+  overflow: hidden;
+}
+
+.member-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.member-tag {
+  background: var(--black);
+  color: #ffffff;
+  font-family: var(--font-display);
+  text-align: center;
+  padding: 0.42rem 0.85rem 0.48rem;
+  border-radius: 7px;
+  margin-top: -1px;
+  min-width: 58%;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.42);
+  line-height: 1.2;
+}
+
+.member-name {
+  display: block;
+  font-size: 1.08rem;
+  white-space: nowrap;
+}
+
+.member-role {
+  display: block;
+  font-size: 0.86rem;
+  color: #f0f0f0;
+  margin-top: 0.1rem;
+  white-space: nowrap;
+}
+
+/* Inclinaisons, proportions exactes et chevauchements fidèles au docx : Jac, Greg, Seb (devant), Pierrot, Nath */
+.member-card:nth-child(1) {
+  flex-grow: 0.736;
+  transform: rotate(3.8deg) translateY(2px);
+  z-index: 1;
+}
+
+.member-card:nth-child(2) {
+  flex-grow: 0.665;
+  transform: rotate(-8.5deg) translateY(6px);
+  z-index: 2;
+}
+
+.member-card:nth-child(3) {
+  flex-grow: 0.768;
+  transform: rotate(0deg) translateY(8px);
+  z-index: 5;
+}
+
+.member-card:nth-child(4) {
+  flex-grow: 0.775;
+  transform: rotate(9deg) translateY(0px);
+  z-index: 3;
+}
+
+.member-card:nth-child(5) {
+  flex-grow: 0.660;
+  transform: rotate(-7deg) translateY(3px);
+  z-index: 2;
+}
+
+.member-card:hover {
+  z-index: 10;
+  transform: rotate(0deg) translateY(-4px) scale(1.06);
+}
+
+/* Grand Logo autocollant centré juste sous les photos des membres (comme dans le docx) */
+.hero-sticker-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 0.8rem 1.25rem 0.6rem;
+}
+
+.hero-sticker {
+  width: min(390px, 80vw);
+  height: auto;
+}
+
+/* ==================== SECTIONS DU CONTENU ==================== */
+.doc-section {
+  padding: 2.3rem 2rem 2.2rem;
+  border-top: 1.5px solid var(--border);
+}
+
+.doc-section.alt-bg {
+  background: var(--paper-soft);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 4.4vw, 2.2rem);
+  font-weight: normal;
+  text-align: center;
+  margin: 0 0 1.6rem;
+  color: var(--black);
+  letter-spacing: 0.03em;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 3px;
+  background: var(--red);
+  margin: 0.55rem auto 0;
+}
+
+/* Histoire */
+.story-content {
+  max-width: 820px;
+  margin: 0 auto;
+  font-size: 1.02rem;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.story-content p {
+  margin: 0 0 0.95rem;
+  text-indent: 1.5rem;
+}
+
+.story-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==================== QUELQUES DATES EN IMAGES (FIDÈLE AU DOCX) ==================== */
+.dates-hint {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  color: #666666;
+  margin: -0.9rem 0 1.5rem;
+}
+
+.dates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.9rem 1.6rem;
+  align-items: start;
+}
+
+.concert-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.concert-date {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--black);
+  margin-bottom: 0.35rem;
+  line-height: 1.25;
+}
+
+.concert-frame {
+  width: 100%;
+  max-width: 248px;
+  aspect-ratio: 424 / 400;
+  border: 2.5px solid var(--black);
+  background: var(--black);
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.concert-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.concert-card:hover .concert-frame {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.concert-place {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: var(--black);
+  margin-top: 0.4rem;
+  line-height: 1.25;
+}
+
+/* ==================== DES TEXTES QUI EN ONT GROS ! ==================== */
+.tracks-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.track-card {
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  gap: 1rem;
+  align-items: start;
+  background: var(--paper);
+  border: 1.5px solid var(--black);
+  padding: 0.85rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.track-card:hover {
+  border-color: var(--red);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.track-art {
+  width: 145px;
+  aspect-ratio: 1 / 1;
+  border: 1.5px solid var(--black);
+  overflow: hidden;
+  background: var(--black);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.track-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.22s ease;
+}
+
+.track-art:hover img {
+  transform: scale(1.05);
+}
+
+.track-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: normal;
+  margin: 0 0 0.45rem;
+  color: var(--black);
+  line-height: 1.25;
+}
+
+.track-body p {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.55;
+  color: #1f1f1f;
+}
+
+.track-body p + p {
+  margin-top: 0.45rem;
+}
+
+.album-note {
+  font-style: italic;
+  color: var(--ink);
+}
+
+/* ==================== RUBRIQUE FINALE : PHOTO GROUPE + CONTACTS ==================== */
+.closing-photo-wrap {
+  max-width: 780px;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.closing-photo {
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border: 3px solid var(--black);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.closing-photo:hover {
+  transform: scale(1.01);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.contact-block {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+}
+
+.contact-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: baseline;
+}
+
+.contact-key {
+  font-family: var(--font-display);
+  color: var(--black);
+}
+
+.contact-phone {
+  font-family: var(--font-body);
+  color: var(--black);
+}
+
+.contact-phone:hover {
+  text-decoration: underline;
+}
+
+.contact-link {
+  font-family: var(--font-body);
+  color: var(--link-blue);
+  text-decoration: underline;
+  word-break: break-word;
+}
+
+.contact-link:hover {
+  color: var(--red);
+}
+
+/* ==================== PIED DE PAGE ==================== */
+.doc-footer {
+  text-align: center;
+  padding: 1.35rem 1.25rem 1.8rem;
+  border-top: 1.5px solid var(--border);
+  font-family: var(--font-display);
+  color: #444444;
+  font-size: 0.88rem;
+}
+
+.doc-footer a {
+  color: var(--black);
+  border-bottom: 1px dashed #888888;
+}
+
+.doc-footer a:hover {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+
+.footer-copy {
+  margin: 0 0 0.45rem;
+}
+
+/* ==================== LIGHTBOX PLEIN ÉCRAN ==================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 1000;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-inner {
+  max-width: min(92vw, 960px);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lightbox-inner img {
+  max-height: 78vh;
+  max-width: 90vw;
+  width: auto;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+}
+
+.lightbox-caption {
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1rem;
+  right: 1.25rem;
+  background: var(--red);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  padding: 0.4rem 0.85rem;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: var(--red-dark);
+}
+
+/* ==================== RESPONSIVE TABLETTE & MOBILE ==================== */
+@media (max-width: 860px) {
+  .members-strip {
+    padding: 1.1rem 1rem 1.8rem;
+  }
+
+  .member-card {
+    margin: 0 -6px;
+  }
+
+  .member-name {
+    font-size: 0.96rem;
+  }
+
+  .member-role {
+    font-size: 0.76rem;
+  }
+
+  .tracks-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .members-strip {
+    flex-wrap: wrap;
+    gap: 1.1rem 0.6rem;
+    padding: 1rem 0.9rem 1.4rem;
+  }
+
+  .member-card {
+    flex: 0 1 30%;
+    max-width: 170px;
+    margin: 0;
+  }
+
+  .member-card:nth-child(1) { transform: rotate(2.5deg); }
+  .member-card:nth-child(2) { transform: rotate(-3.5deg); }
+  .member-card:nth-child(3) { transform: rotate(0deg); }
+  .member-card:nth-child(4) { transform: rotate(3.5deg); }
+  .member-card:nth-child(5) { transform: rotate(-2.5deg); }
+
+  .doc-section {
+    padding: 1.8rem 1rem 1.8rem;
+  }
+
+  .dates-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.35rem 0.9rem;
+  }
+
+  .concert-date {
+    font-size: 0.86rem;
+  }
+
+  .concert-place {
+    font-size: 0.88rem;
+  }
+
+  .story-content {
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .member-card {
+    flex: 0 1 45%;
+    max-width: 165px;
+  }
+
+  .track-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .track-art {
+    width: min(210px, 75vw);
+  }
+
+  .track-body {
+    width: 100%;
+  }
+}
